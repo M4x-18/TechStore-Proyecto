@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Store | Venta de Tecnología</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+        <header>
+        <h1>Tech Store</h1>
+        <div class="nav-links">
+            {% if session.loggedin %}
+                <a href="{{ url_for('perfil') }}" title="Mi Perfil">
+                    {% if usuario_datos.foto_perfil %}
+                        <img src="{{ usuario_datos.foto_perfil }}" alt="Perfil" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                    {% else %}
+                        <img src="https://t4.ftcdn.net/jpg/06/13/88/21/360_F_613882133_cc7qlNWWEPoHdo5tr1UuAq8uiwdjMSJs.jpg" alt="Perfil por defecto" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                    {% endif %}
+                </a>
+                <a href="{{ url_for('index') }}">Inicio</a>
+                <a href="{{ url_for('ver_carrito') }}">Carrito</a>
+                <a href="{{ url_for('contacto_vendedores') }}">Vendedores</a>
+                <a href="{{ url_for('logout') }}">Cerrar Sesión</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Iniciar Sesión</a>
+                <a href="{{ url_for('login') }}">Carrito</a> 
+                <a href="{{ url_for('contacto_vendedores') }}">Vendedores</a>
+            {% endif %}
+        </div>
+    </header>
+</body>

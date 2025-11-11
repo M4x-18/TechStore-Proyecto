@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto y Asistencia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .vendedores-list { list-style: none; padding: 0; margin-top: 30px; }
+        .vendedores-list li { background: white; padding: 15px; border-left: 5px solid #ffc107; margin-bottom: 15px; border-radius: 4px; box-shadow: 0 1px 5px rgba(0,0,0,0.05); }
+        .vendedores-list strong { color: #17a2b8; }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %}
+    <main>
+        <h2>🧑‍💻 Contacto y Asistencia de Vendedores</h2>
+        <p style="text-align: center; font-size: 1.1em;">Nuestro equipo está disponible para ayudarte con cualquier duda técnica o de compra.</p>
+
+        {% if es_vendedor %}
+        <p style="text-align: center; color: red; font-weight: bold;">[PANEL DE VENDEDOR] ¡Bienvenido! Tienes X tickets pendientes.</p>
+        {% endif %}
+
+        <ul class="vendedores-list">
+            {% for vendedor in vendedores %}
+            <li>
+                <strong>{{ vendedor.nombre }}</strong> <br>
+                Rol: {{ vendedor.rol }} <br>
+                Email: <a href="mailto:{{ vendedor.email }}">{{ vendedor.email }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        
+        <section style="margin-top: 40px; background: #e9ecef; padding: 30px; border-radius: 8px;">
+            <h3>Enviar Consulta General</h3>
+            <form action="#" method="POST">
+                <p>Implementar formulario aquí...</p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,220 @@
+/* --- 1. BASE Y TIPOGRAFÍA --- */
+:root {
+    /* Nueva Paleta de Colores de Tecnología */
+    --primary-color: #00bcd4;     /* Turquesa fuerte (Links, Títulos) */
+    --secondary-color: #00796b;   /* Verde Oscuro (Background header) */
+    --accent-color: #ff9800;      /* Naranja Brillante (Botones de acción/Hover) */
+    --text-dark: #212529;         /* Negro para texto */
+    --text-light: #f8f9fa;        /* Blanco roto */
+    --bg-light: #eeeeee;          /* Fondo muy claro */
+    --card-bg: #ffffff;           /* Fondo de tarjeta blanco */
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+}
+
+body {
+    font-family: 'Roboto', 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- 2. HEADER Y NAVEGACIÓN --- */
+header {
+    background-color: var(--secondary-color); 
+    color: white;
+    padding: 1.5em 5%; /* Más padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 2.2em; /* Letra del logo más grande */
+    font-weight: 800;
+    text-decoration: none;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    color: white;
+    margin-left: 25px; /* Más espacio entre links */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1em; /* Letra de los links más grande */
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+/* Efecto subrayado animado para los links */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color); /* Color Turquesa al pasar el mouse */
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--primary-color);
+}
+
+
+/* Estilo para la imagen de perfil en la navegación */
+.nav-profile-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    vertical-align: middle;
+    margin-right: 5px;
+    transition: border-color 0.2s;
+}
+.nav-links a:hover .nav-profile-img {
+    border-color: var(--primary-color);
+}
+
+
+/* --- 3. CONTENIDO PRINCIPAL --- */
+main {
+    padding: 50px 20px;
+    max-width: 1400px; /* Ancho máximo mayor */
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary-color); /* Turquesa */
+    margin-bottom: 50px;
+    font-size: 3em; /* Título principal más grande */
+    font-weight: 300;
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+}
+
+.categoria {
+    margin-bottom: 60px;
+}
+
+.categoria h3 {
+    text-transform: uppercase;
+    color: var(--text-dark);
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-bottom: 30px;
+    border-left: 6px solid var(--accent-color); /* Barra lateral naranja */
+    padding-left: 20px;
+}
+
+/* --- 4. GRID DE PRODUCTOS (LAS TARJETAS) --- */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Tarjetas un poco más grandes */
+    gap: 35px;
+}
+
+.producto-card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--card-shadow); 
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.producto-card:hover {
+    transform: translateY(-8px); /* Efecto 3D más notable */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.producto-card h4 {
+    color: var(--secondary-color);
+    margin-top: 0;
+    font-size: 1.6em;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.marca, .stock {
+    font-size: 1em;
+    color: #6c757d;
+    margin: 3px 0;
+}
+
+.stock {
+    font-weight: bold;
+    color: #dc3545; /* Rojo para alertar stock bajo */
+}
+
+.precio {
+    font-weight: 900;
+    color: #28a745; /* Verde fuerte para el precio */
+    font-size: 2.5em; /* Precio más grande */
+    margin: 20px 0;
+}
+
+.producto-card button {
+    background-color: var(--accent-color); /* Naranja brillante */
+    color: white;
+    border: none;
+    padding: 14px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1em;
+    width: 100%;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.producto-card button:hover {
+    background-color: #e07b00; /* Naranja oscuro al pasar el mouse */
+}
+
+
+/* --- 5. FOOTER --- */
+footer {
+    text-align: center;
+    padding: 2em;
+    background-color: var(--text-dark); /* Fondo oscuro */
+    color: var(--bg-light);
+    width: 100%;
+    margin-top: 60px;
+    font-size: 0.9em;
+}
+
+/* --- Nuevo Estilo para la Imagen del Producto --- */
+
+.producto-imagen {
+    width: 100%; /* Ocupa todo el ancho de la tarjeta */
+    height: 200px; /* Altura fija para uniformidad */
+    object-fit: contain; /* Asegura que la imagen se ajuste sin cortarse (importante para productos) */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #f0f0f0; /* Borde sutil */
+    padding: 10px; /* Pequeño padding dentro del borde */
+}
+
+/* Ajuste en la tarjeta para asegurar el espacio */
+.producto-card {
+    /* Mantenemos el estilo de la tarjeta, pero aseguramos la dirección vertical */
+    display: flex;
+    flex-direction: column;
+}

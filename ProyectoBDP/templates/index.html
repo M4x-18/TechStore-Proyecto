@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Store | Venta de Tecnología</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+    <main>
+        <h2>Disfruta de nuestra oferta de productos! No te pierdas la oportunidad de comprar y disfrutar de nuestra tecnología!</h2>
+        {% for tipo, lista_productos in productos_agrupados.items() %}
+            <section class="categoria">
+                <h3>{{ tipo }}</h3> 
+                
+                <div class="productos-grid">
+                    
+                    {% for producto in lista_productos %} 
+                        <div class="producto-card">
+                            
+                            {% if producto.imagen_url %}
+                                <img src="{{ producto.imagen_url }}" alt="Imagen de {{ producto.nombre }}" class="producto-imagen">
+                            {% else %}
+                                <img src="{{ url_for('static', filename=producto.imagen_url) }}" ...>
+                            {% endif %}
+                            
+                            <h4>{{ producto.nombre }}</h4>
+                            <p class="marca">Marca: {{ producto.marca }}</p>
+                            <p class="precio">${{ "{:,.0f}".format(producto.precio) | replace(",", ".") }}</p>
+                            <p class="stock">Stock disponible: {{ producto.stock }}</p> 
+                            <form action="{{ url_for('agregar_a_carrito') }}" method="POST">
+                                <input type="hidden" name="id_producto" value="{{ producto.id_producto }}"> 
+                                <button type="submit">Añadir al Carrito</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                    
+                </div>
+            </section>
+        {% endfor %}
+
+        <section id="pago">
+            <h3>Opciones de Pago</h3>
+            <p>Aceptamos **Tarjeta de Crédito/Débito** y **Transferencia Electrónica** (ej. Mercado Pago).</p>
+        </section>
+
+        <section id="vendedores">
+            <h3>Soporte y Asistencia de Vendedores</h3>
+            <p>¿Tienes dudas? Nuestro equipo de vendedores está listo para asistirte. <a href="#">Contáctanos aquí</a>.</p>
+        </section>
+    </main>
+    {% include 'footer.html' %}
+</body>
+</html>

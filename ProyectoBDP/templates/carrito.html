@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tu Carrito de Compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .carrito-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .carrito-table th, .carrito-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .carrito-table th { background-color: #f2f2f2; color: #343a40; }
+        .carrito-total { font-size: 1.5em; text-align: right; padding: 20px 0; border-top: 2px solid #17a2b8; margin-top: 20px;}
+        .pagar-btn { background-color: #28a745 !important; color: white !important; }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %} 
+    <main>
+        <h2>🛍️ Carrito de Compras</h2>
+        
+        {% if items_carrito %}
+        <table class="carrito-table">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Marca</th>
+                    <th>Precio Unidad</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items_carrito %}
+                <tr>
+                    <td>{{ item.nombre }}</td>
+                    <td>{{ item.marca }}</td>
+                    <td>${{ "{:,.0f}".format(item.precio | float) | replace(",", ".") }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ "{:,.0f}".format(item.subtotal | float) | replace(",", ".") }}</td>
+                    <td><a href="{{ url_for('eliminar_del_carrito', id_producto=item.id_producto) }}">Quitar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="carrito-total">
+            Total a Pagar: **${{ "{:,.0f}".format(total | float) | replace(",", ".") }}**
+        </div>
+        
+        <form action="{{ url_for('procesar_compra') }}" method="POST">
+            <button type="submit" class="button pagar-btn" style="display: block; width: 300px; margin: 20px auto;">
+                Proceder al Pago (Simulación)
+            </button>
+        </form>
+        
+        {% else %}
+        <p style="text-align: center; font-size: 1.2em;">Tu carrito está vacío. ¡Añade productos!</p>
+        {% endif %}
+    </main>
+</body>
+</html>

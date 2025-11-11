@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado del Pago</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include 'header.html' %} 
+    <main style="text-align: center; padding: 50px;">
+        <h2>Resultado de la Compra</h2>
+
+        {% if 'éxito' in msg %}
+            <p style="color: green; font-size: 1.5em; margin-bottom: 20px;">
+                🎉 {{ msg }}
+            </p>
+        {% else %}
+            <p style="color: red; font-size: 1.5em; margin-bottom: 20px;">
+                ❌ {{ msg }}
+            </p>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}" class="button" 
+           style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+           Volver a la Tienda
+        </a>
+    </main>
+    {% include 'footer.html' %} 
+</body>
+</html>
